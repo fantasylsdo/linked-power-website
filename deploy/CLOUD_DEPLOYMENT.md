@@ -1,6 +1,10 @@
-# 云部署说明
+# 云部署说明 (OBSOLETE)
+
+Refer to https://dha2zm0mfi.feishu.cn/wiki/EPO6w5xZdiqiFUkomCLcpiLfnGh
+
 
 这份文档说明如何把当前 Astro 项目部署到云ECS，并让前端页面和 `/api/contact` 一起通过 Node 进程运行。
+
 
 ## 结论先说
 
