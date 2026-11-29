@@ -14,9 +14,20 @@ const navItems = [
   { label: t.nav.downloads, href: `${basePath}/#downloads` },
   { label: t.nav.contact, href: `${basePath}/#contact` },
 ];
-const switchHref = locale === 'en' ? '/' : '/en/';
+const productLocalePaths: Record<string, string> = {
+  '/products/pl8000': '/en/products/pl8000',
+  '/products/energy-storage-ems': '/en/products/energy-storage-ems',
+  '/products/battery-swapping-system': '/en/products/battery-swapping-system',
+  '/en/products/pl8000': '/products/pl8000',
+  '/en/products/energy-storage-ems': '/products/energy-storage-ems',
+  '/en/products/battery-swapping-system': '/products/battery-swapping-system',
+};
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const switchHref = productLocalePaths[currentPath] ?? (locale === 'en' ? '/' : '/en/');
 const switchLabel = locale === 'en' ? '中文' : 'EN';
 const switchAria = locale === 'en' ? 'Switch to Chinese' : 'Switch to English';
+const navAria = locale === 'en' ? 'Main navigation' : '主导航';
+const menuToggleAria = locale === 'en' ? 'Toggle menu' : '切换菜单';
 ---
 
 <header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-lg">
@@ -29,7 +40,7 @@ const switchAria = locale === 'en' ? 'Switch to Chinese' : 'Switch to English';
       />
     </a>
 
-    <nav class="hidden items-center gap-7 lg:flex" aria-label="主导航">
+    <nav class="hidden items-center gap-7 lg:flex" aria-label={navAria}>
       {navItems.map((item) => (
         <a class="text-sm font-medium tracking-[0.04em] text-slate-600 transition-colors hover:text-brand-red" href={item.href}>
           {item.label}
@@ -57,7 +68,7 @@ const switchAria = locale === 'en' ? 'Switch to Chinese' : 'Switch to English';
     <button
       id="menuToggle"
       class="inline-flex flex-col gap-1 rounded-lg border border-slate-300 p-2 text-slate-700 lg:hidden"
-      aria-label="切换菜单"
+      aria-label={menuToggleAria}
       aria-expanded="false"
       aria-controls="mobileMenu"
       type="button"
@@ -68,7 +79,7 @@ const switchAria = locale === 'en' ? 'Switch to Chinese' : 'Switch to English';
     </button>
   </div>
 
-  <div id="mobileMenu" class="hidden border-t border-slate-200 bg-white" aria-label="移动端菜单">
+  <div id="mobileMenu" class="hidden border-t border-slate-200 bg-white" aria-label={locale === 'en' ? 'Mobile navigation' : '移动端菜单'}>
     <div class="mx-auto flex w-full max-w-6xl flex-col gap-1 px-5 py-3">
       {navItems.map((item) => (
         <a class="rounded-md px-2 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-brand-red" href={item.href}>
